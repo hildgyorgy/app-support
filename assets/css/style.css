@@ -1,24 +1,27 @@
 :root {
   color-scheme: light dark;
-  --background: #f5f5f7;
-  --text: #1d1d1f;
-  --secondary: #6e6e73;
-  --line: rgba(0, 0, 0, 0.12);
-  --link: #0066cc;
+  --background: #f5f6f9;
+  --text: #0a2244;
+  --secondary: rgba(27, 30, 40, .68);
+  --meta: #5163a7;
+  --line: rgba(10, 34, 68, .11);
+  --link: #2f5ee8;
   --surface: rgba(255, 255, 255, 0.72);
+  --code: rgba(81, 99, 167, .09);
+  --hover: rgba(81, 99, 167, .07);
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.58;
 }
 
 a {
@@ -28,10 +31,16 @@ a {
 
 a:hover { text-decoration: underline; }
 
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
 .container {
-  width: min(calc(100% - 44px), 680px);
+  width: min(calc(100% - 48px), 720px);
   margin: 0 auto;
-  padding: 36px 0 52px;
+  padding: 48px 0 64px;
 }
 
 .topbar {
@@ -50,7 +59,7 @@ a:hover { text-decoration: underline; }
 }
 
 .hero {
-  margin-bottom: 44px;
+  margin-bottom: 48px;
   text-align: center;
 }
 
@@ -66,36 +75,37 @@ a:hover { text-decoration: underline; }
 
 h1 {
   margin: 0 0 10px;
-  font-size: 36px;
+  font-size: clamp(30px, 7vw, 42px);
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
 
 .subtitle {
-  margin: 0;
+  margin: 12px 0 0;
   color: var(--secondary);
   font-size: 15px;
 }
 
 h2 {
-  margin: 34px 0 8px;
-  font-size: 20px;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  margin: 38px 0 10px;
+  color: var(--meta);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: .025em;
 }
 
 h3 {
-  margin: 24px 0 6px;
-  font-size: 17px;
-  line-height: 1.3;
+  margin: 25px 0 7px;
+  font-size: 16px;
 }
 
 p { margin: 8px 0; }
 
 ul,
 ol {
-  margin: 8px 0;
-  padding-left: 21px;
+  margin: 9px 0;
+  padding-left: 23px;
 }
 
 li { margin: 5px 0; }
@@ -117,7 +127,7 @@ li { margin: 5px 0; }
 
 .directory-hero h1 {
   margin-bottom: 12px;
-  font-size: 40px;
+  font-size: clamp(30px, 7vw, 42px);
 }
 
 .directory-hero p {
@@ -150,7 +160,7 @@ li { margin: 5px 0; }
 }
 
 .app-list a:hover {
-  background: rgba(0, 0, 0, 0.035);
+  background: var(--hover);
   text-decoration: none;
 }
 
@@ -183,16 +193,16 @@ li { margin: 5px 0; }
 code {
   padding: 0.1em 0.3em;
   border-radius: 5px;
-  background: rgba(127, 127, 127, 0.14);
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 0.9em;
+  background: var(--code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
 }
 
 pre {
   overflow-x: auto;
   padding: 16px;
   border-radius: 5px;
-  background: rgba(127, 127, 127, 0.14);
+  background: var(--code);
 }
 
 pre code {
@@ -202,22 +212,27 @@ pre code {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #111113;
-    --text: #f5f5f7;
-    --secondary: #98989d;
-    --line: rgba(255, 255, 255, 0.14);
-    --link: #2997ff;
-    --surface: rgba(255, 255, 255, 0.055);
+    --background: #0b0c10;
+    --text: #e9eef5;
+    --secondary: rgba(233, 238, 245, .7);
+    --meta: #9aa4c7;
+    --line: #242a3a;
+    --link: #8ab4ff;
+    --surface: rgba(20, 24, 35, .78);
+    --code: rgba(138, 180, 255, .09);
+    --hover: rgba(138, 180, 255, .09);
   }
-
-  .app-list a:hover { background: rgba(255, 255, 255, 0.05); }
 }
 
 @media (max-width: 520px) {
-  .container { width: min(calc(100% - 36px), 680px); padding-top: 24px; }
+  .container { width: min(calc(100% - 40px), 720px); padding: 36px 0 48px; }
   .topbar { margin-bottom: 38px; }
   .directory-hero { margin-top: 28px; }
-  .directory-hero h1 { font-size: 36px; }
+  .hero { margin-bottom: 38px; }
   .app-list a { grid-template-columns: 54px 1fr auto; gap: 14px; padding: 14px; }
   .list-icon { width: 54px; height: 54px; border-radius: 12px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --surface: var(--background); }
 }
