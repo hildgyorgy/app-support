@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MusiCards 2.2 help, support and privacy information.">
+  <meta name="description" content="MusiCards help, support and privacy information.">
   <link rel="icon" type="image/png" sizes="1024x1024" href="../assets/images/icon.png">
   <link rel="apple-touch-icon" sizes="1024x1024" href="../assets/images/icon.png">
   <link rel="manifest" href="../site.webmanifest">
@@ -42,8 +42,16 @@
       <li><strong>Navidrome:</strong> Enter your username, password and at least one server address: LOCAL for home-network access or REMOTE for <strong>https://</strong> access away from home. LOCAL also accepts HTTP on a private network. MusicBrainz tags are required; library.json is not.</li>
     </ul>
 
+    <h3 id="source-profiles">Save Navidrome connection profiles</h3>
+    <p>In MusiCards 2.5 and later, open <strong>SOURCE → Navidrome</strong>, then choose <strong>New profile</strong> in the <strong>Connection profile</strong> menu. Enter a name, server addresses and account details, then choose <strong>Save</strong>. Select a saved profile to fill the form. Choose <strong>Connect</strong> to verify it and make it active.</p>
+    <p>Saving, editing or selecting a profile leaves the active connection as it was. If Connect fails, MusiCards keeps the previous active connection. Disconnect ends the active connection and keeps your saved profiles. Passwords are stored in Apple Keychain.</p>
+
     <h3>Play</h3>
     <p>Tap a blue play symbol beside a track, or on a release to queue its available tracks. In OUTPUT, choose System audio or UPnP Renderer. UPnP requires Navidrome, an active LOCAL connection and a compatible renderer that can reach that address. Select the renderer, then use PLAYER for playback, seeking and volume. Local FLAC, ALAC and AAC files play on this device; background playback and system media controls are available where supported.</p>
+
+    <h3 id="carplay">Use CarPlay</h3>
+    <p>In MusiCards 2.5 and later, connect your iPhone to a CarPlay system and open <strong>MusiCards</strong>. Browse playable albums or choose an artist to see their releases. Select an album to play its available tracks through the car audio. <strong>Now Playing</strong> shows the cover and playback controls. Browsing works on iOS 26 or later. On <strong>iOS 27 or later</strong>, use the <strong>Search</strong> row on either tab to find artists and albums. You can also type <strong>artist, album</strong>.</p>
+    <p>Set up <strong>SOURCE</strong> on the iPhone before driving. CarPlay uses <strong>System audio</strong>. <strong>Starting an album requires internet access to MusicBrainz</strong>, even for music stored on your iPhone. With Navidrome, the iPhone must also be able to reach your server. Configure a reachable remote address in SOURCE if you need access away from home.</p>
 
     <h3>Troubleshooting</h3>
     <ul>
