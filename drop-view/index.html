@@ -79,6 +79,9 @@
     <p>In the standalone viewer, open the red <strong>i</strong> panel and choose <strong>MATERIAL WORKBENCH</strong>. Click a surface to preview solid colours, polished metal, lacquer, exporter-selected clear glass or JPEG/PNG material maps. APPLY changes only the browser preview; the original GLB is never overwritten.</p>
     <p>The built-in demos can be edited for experimentation but cannot be saved. A GLB you open yourself can use <strong>SAVE NEW GLB</strong> after an edit unless its owner exported it as view-only. For a view-only model, Drop &amp; View asks for an editable GLB instead. Embedded viewers never show or load the Material Workbench.</p>
 
+    <h2 id="render-with-blender">Render with Blender (EXPERIMENTAL!)</h2>
+    <p>Compose your view in Drop &amp; View, then open <strong>i &rarr; Experimental features &rarr; RENDER WITH BLENDER</strong>. To send renders directly from a desktop browser, install Blender separately, launch <a href="https://github.com/hildgyorgy/drop-view-render/releases/tag/v0.3.0">Drop &amp; View Render</a> and enable its browser extension. The release page has setup instructions. In the viewer's <strong>RENDER</strong> tab, connect, approve the connection in the companion app and click <strong>RENDER</strong>. Blender Cycles renders on your computer. For an occasional render, use <strong>IMPORT / EXPORT &rarr; SAVE A RENDER SCENE</strong> and open the saved <code>.dvrender</code> file in Drop &amp; View Render. This file-based workflow works without the browser extension.</p>
+
     <h2>If a file does not open</h2>
     <p>Check the format and try a self-contained GLB. If you see an error, choose another file or try DEMO. Large models may take longer, especially on phones.</p>
 
@@ -96,7 +99,7 @@
     <p>Visitors can orbit and zoom on the page, then open the same view full screen for all controls. The GLB URL must end in <code>.glb</code> and be on the same website as this snippet. The host page passes the file to the origin-checked viewer; it loads from your site and is not uploaded to Drop &amp; View.</p>
 
     <h2>Privacy</h2>
-    <p>Your model stays in your browser; Drop &amp; View does not upload it to its own server. The app loads rendering code online, and DEMO downloads a sample model. External converters have their own privacy terms.</p>
+    <p>Drop &amp; View processes your model locally and does not upload it to its own server. If you send a scene to Drop &amp; View Render, it goes to the companion app on your computer. The app loads rendering code online, and DEMO downloads a sample model. External converters have their own privacy terms.</p>
 
     <h2>Support</h2>
     <p>Questions, suggestions and feedback are always welcome.</p>
