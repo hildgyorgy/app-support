@@ -35,7 +35,15 @@
       <li>Use <strong>MusicBrainz compatibility</strong> to review tagging in the selected library. Play icons mark playable tracks and editions in <strong>Versions</strong>. In an artist’s discography, a play icon means at least one edition is playable.</li>
       <li>Under <strong>Layout</strong>, choose the default single-column <strong>Focus</strong> view or the two-column <strong>Desktop</strong> view, with editions on the left and tracks on the right.</li>
     </ul>
-    <p>For a local library, run <strong>Create Library Index</strong> from the <strong>Local</strong> settings and choose your music folder. If the browser downloads the files, put <code>library.json</code> and <code>library-report.json</code> in that folder. To load an existing index or reconnect later, choose <strong>Connect Music Folder</strong> and select the same folder.</p>
+    <h2 id="local-music-folders">Connect local music folders</h2>
+    <p>You can connect several music folders at once, including folders on different drives. Explorer searches and plays from the connected folders as one library. Each folder needs its own <code>library.json</code> in its root.</p>
+    <ol>
+      <li>Open the gear menu, then choose <strong>Source → Local</strong>.</li>
+      <li>To index a folder of MusicBrainz-tagged FLAC or M4A files, choose <strong>Create Library Index</strong> and select that folder. If your browser downloads the files, put <code>library.json</code> and <code>library-report.json</code> in the folder you indexed.</li>
+      <li>To add or reconnect a folder with an existing index, choose <strong>Connect Music Folders</strong>, then select that folder. Repeat for each folder you want to add.</li>
+    </ol>
+    <p>Connected folders are listed under <strong>Connect Music Folders</strong>. You can remove a folder from Explorer without deleting any files. Supported browsers can remember connected folders and may ask you to grant access again.</p>
+    <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/support.html">Full Explorer setup guide</a></p>
 
     <h2>Navidrome</h2>
     <p>In the Navidrome settings, fill in <strong>Navidrome URL</strong>, <strong>Username</strong> and <strong>Password</strong>, then choose <strong>Save &amp; Connect</strong>.</p>
@@ -65,7 +73,7 @@
     <h2 id="privacy">Privacy Policy</h2>
     <ul>
       <li>MusicBrainz Explorer has no application backend or user accounts.</li>
-      <li>Local files and indexes stay on your device. Supported browsers can remember the selected folder and may ask for access again.</li>
+      <li>Local files and indexes stay on your device. Supported browsers can remember connected folders and may ask for access again.</li>
       <li>Explorer connects to the Navidrome server you configure. With UPnP, the renderer streams from Navidrome directly or through your Bridge.</li>
       <li>The browser stores your Navidrome settings and a reusable salted login token. Your original password is not stored.</li>
       <li>Music metadata and cover art are requested from MusicBrainz and the Cover Art Archive.</li>
@@ -74,7 +82,7 @@
     <h2>Attribution</h2>
     <p>Music metadata comes from <a href="https://musicbrainz.org">MusicBrainz contributors</a>. Cover art comes from the Cover Art Archive.</p>
 
-    <div class="footer">MusicBrainz Explorer v1.5.2 · György Hild · 2026</div>
+    <div class="footer">MusicBrainz Explorer · György Hild · 2026</div>
   </main>
 </body>
 </html>
