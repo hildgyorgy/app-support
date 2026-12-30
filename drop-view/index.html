@@ -21,7 +21,7 @@
     </header>
 
     <h2>About</h2>
-    <p>Drop &amp; View is a lightweight way to share architectural 3D models without a dedicated viewer. Export a GLB, send the file and the viewer link, and open the model directly in a modern browser. No app, account or upload to Drop &amp; View is required. Version 2.0 adds the optional Material Workbench to the standalone viewer.</p>
+    <p>Drop &amp; View is a lightweight way to share architectural 3D models in the browser. Export a GLB and send the file with the viewer link. The viewer opens it locally, with no installation or account required.</p>
 
     <h2>Archicad workflow</h2>
     <p>Using Archicad 28, 29 or 30? The free <a href="https://github.com/hildgyorgy/archicad-glb-exporter/releases">Drop &amp; View GLB Exporter</a> creates GLB files directly from the active 3D window on supported Apple Silicon Macs and Windows 11 PCs.</p>
@@ -31,11 +31,11 @@
     <p class="support-link"><a href="https://hildgyorgy.github.io/drop-3d-view/">Open Drop &amp; View</a></p>
 
     <h3>System requirements</h3>
-    <p>Use a current desktop or mobile browser. Large models work best on a capable computer.</p>
+    <p>Use a browser and device with <strong>WebGPU</strong> support. Large models may need more memory and a faster GPU than a phone or tablet can provide.</p>
 
     <h2>How to use</h2>
     <ol>
-      <li>Drop a <strong>GLB</strong> onto the page, or click <strong>OPEN</strong>. No model? Try <strong>DEMO 1</strong> or <strong>DEMO 2</strong>.</li>
+      <li>Drop a <strong>GLB</strong> onto the page, or choose <strong>FILE &rarr; OPEN GLB</strong>. No model? Try <strong>DEMO 1</strong> or <strong>DEMO 2</strong>.</li>
       <li>Drag to orbit. Right-drag to pan. Scroll or pinch to zoom.</li>
       <li>Double-click a detail to centre it. Click <strong>ZOOM ALL</strong> to find the whole model again.</li>
       <li>Choose a display style at the top centre and a camera view at the top right.</li>
@@ -62,28 +62,40 @@
       <li><strong>WHITE / HIDDEN:</strong> a clean white model, with or without visible edges.</li>
       <li><strong>WIRE:</strong> just the wireframe.</li>
       <li><strong>B&amp;W:</strong> a graphic light-and-shadow view, with an optional black background.</li>
-      <li><strong>PATH TRACER:</strong> progressive HDRI lighting and glass under ORIGINAL. Compose the view in ORIGINAL first, then start PATH TRACER. Camera controls remain locked while it refines; more <strong>SAMPLES</strong> means a cleaner result. Exported Archicad sun settings align its lighting. It may be slow on less capable hardware.</li>
+      <li><strong>PATH TRACER:</strong> progressive HDRI lighting and glass. Compose the view in ORIGINAL first, then start PATH TRACER. The camera stays locked while samples accumulate and the image gets cleaner. Stop the tracer to move the camera again.</li>
     </ul>
 
     <h2>More ways to explore</h2>
     <ul>
       <li><strong>PERSP / AXON / ORTHO:</strong> perspective, orbitable axonometric, top and elevation views. FRONT, LEFT, RIGHT and BACK elevations rotate horizontally while staying upright; TOP remains fixed.</li>
       <li><strong>CONTROLS:</strong> adjust the sun, shadows, transparency, camera and FLY speed. Exported rectangular Archicad Window Lights can also be switched on and adjusted when the model contains them.</li>
+      <li><strong>CONTROLS &rarr; GROUND LEVEL:</strong> move the shadow plane in metres and clip geometry below it. Use <strong>RESET</strong> before starting the path tracer. Saved files retain the full model.</li>
       <li><strong>GROUPS:</strong> show or hide surfaces, layers or element types, depending on the export. Use <strong>ALL ON / ALL OFF</strong> for a quick reset.</li>
       <li><strong>SECTION:</strong> switch on the cut, choose X, Y or Z, then move the slider.</li>
       <li><strong>FLY:</strong> on a desktop, use WASD or arrow keys to move; E/Q change height. Click the model to pause or resume; press Escape to release the pointer.</li>
+      <li><strong>TAPE MEASURE:</strong> under the red <strong>i</strong> menu, drag two endpoints onto the model to measure a 3D distance. The reading in metres depends on the GLB scale.</li>
     </ul>
-    <p>Click the red <strong>i</strong> beside OPEN for the app version, design credits and Support.</p>
+    <p>The red <strong>i</strong> also shows the app version, design credits and support link.</p>
+
+    <h2 id="sun-study">Sun Study (sun path)</h2>
+    <p>Load a model and choose <strong>i &rarr; Experimental features &rarr; SUN STUDY</strong>. The viewer switches to <strong>HIDDEN</strong> and frames a 3D dome that shows the sun's path around your model.</p>
+    <ol>
+      <li>Under <strong>SITE &amp; ORIENTATION</strong>, use <strong>FIND</strong> to set the location and time zone, or enter latitude, longitude and UTC offset yourself. Drag the base ring to align north with your model, or enter <strong>MODEL NORTH</strong> in degrees.</li>
+      <li>Pick a date or a seasonal preset. Drag the yellow sun marker, click an hour dot, or use the time slider. Press Play to watch the shadows move through the day.</li>
+    </ol>
+    <p>Turn off <strong>SHOW DOME GUIDES</strong> for a cleaner view. Closing the panel restores the regular lighting. The study is a session-only preview.</p>
 
     <h2>Material Workbench</h2>
-    <p>In the standalone viewer, open the red <strong>i</strong> panel and choose <strong>MATERIAL WORKBENCH</strong>. Click a surface to preview solid colours, polished metal, lacquer, exporter-selected clear glass or JPEG/PNG material maps. APPLY changes only the browser preview; the original GLB is never overwritten.</p>
-    <p>The built-in demos can be edited for experimentation but cannot be saved. A GLB you open yourself can use <strong>SAVE NEW GLB</strong> after an edit unless its owner exported it as view-only. For a view-only model, Drop &amp; View asks for an editable GLB instead. Embedded viewers never show or load the Material Workbench.</p>
+    <p>In the standalone viewer, choose <strong>i &rarr; MATERIAL WORKBENCH</strong> and click a surface. Edit the shared material, switch to metal, lacquer or glass, or add JPEG/PNG maps. <strong>APPLY</strong> previews the edit, and <strong>UNDO</strong> or <strong>RESET</strong> lets you step back.</p>
+    <p>For editable GLBs, <strong>FILE &rarr; SAVE GLB</strong> writes a new copy. Built-in demos are available for practice, and model owners can export view-only files.</p>
+    <p><strong>WATER</strong> previews ripples and reflections on one connected flat surface at a time. <strong>GRASS</strong> gives a shared lawn material swaying blades and adds density near the camera. Both previews appear in <strong>ORIGINAL</strong>. Saved GLB copies retain the water selection, and grass lasts for the session.</p>
 
     <h2 id="render-with-blender">Render with Blender (EXPERIMENTAL!)</h2>
-    <p>Compose your view in Drop &amp; View, then open <strong>i &rarr; Experimental features &rarr; RENDER WITH BLENDER</strong>. To send renders directly from a desktop browser, install Blender separately, launch <a href="https://github.com/hildgyorgy/drop-view-render/releases/tag/v0.3.0">Drop &amp; View Render</a> and enable its browser extension. The release page has setup instructions. In the viewer's <strong>RENDER</strong> tab, connect, approve the connection in the companion app and click <strong>RENDER</strong>. Blender Cycles renders on your computer. For an occasional render, use <strong>IMPORT / EXPORT &rarr; SAVE A RENDER SCENE</strong> and open the saved <code>.dvrender</code> file in Drop &amp; View Render. This file-based workflow works without the browser extension.</p>
+    <p>Compose your view in Drop &amp; View, then open <strong>i &rarr; Experimental features &rarr; RENDER WITH BLENDER</strong>. In <strong>IMPORT / EXPORT</strong>, save or reopen a <code>.dvrender</code> file containing the model, camera, lighting and render settings. Turn off <strong>SECTION</strong> before saving. You can open the same file in <a href="https://github.com/hildgyorgy/drop-view-render/releases/tag/v0.3.0">Drop &amp; View Render</a> to render with Blender Cycles on your computer.</p>
+    <p>For direct sending from a desktop browser, follow the companion app's setup instructions to install Blender and enable its browser extension. In the viewer's <strong>RENDER</strong> tab, connect, approve the connection in the companion app and click <strong>RENDER</strong>. On phones and tablets, use <strong>IMPORT / EXPORT</strong> to save a scene for later.</p>
 
     <h2>If a file does not open</h2>
-    <p>Check the format and try a self-contained GLB. If you see an error, choose another file or try DEMO. Large models may take longer, especially on phones.</p>
+    <p>Try a built-in demo. If the demo opens, check that your file is a self-contained GLB, or try a smaller export. If the viewer reports that WebGPU is unavailable, try a WebGPU-capable browser or device.</p>
 
     <h2>Sharing</h2>
     <p>Send the GLB and the <a href="https://hildgyorgy.github.io/drop-3d-view/">viewer link</a>. The recipient drops the file onto the page and explores it locally in the browser.</p>
@@ -96,10 +108,10 @@
   data-title="Explore the 3D model"
   data-inline="true"
 &gt;&lt;/script&gt;</code></pre>
-    <p>Visitors can orbit and zoom on the page, then open the same view full screen for all controls. The GLB URL must end in <code>.glb</code> and be on the same website as this snippet. The host page passes the file to the origin-checked viewer; it loads from your site and is not uploaded to Drop &amp; View.</p>
+    <p>Visitors can orbit and zoom on the page, then expand the same view to full screen. Use the standalone viewer for Material Workbench and Tape Measure. The GLB URL must end in <code>.glb</code> and be on the same website as this snippet. The model loads from your site and is processed locally in the browser.</p>
 
     <h2>Privacy</h2>
-    <p>Drop &amp; View processes your model locally and does not upload it to its own server. If you send a scene to Drop &amp; View Render, it goes to the companion app on your computer. The app loads rendering code online, and DEMO downloads a sample model. External converters have their own privacy terms.</p>
+    <p>Drop &amp; View processes your model locally. If you send a scene to Drop &amp; View Render, it goes to the companion app on your computer. The app loads rendering code online, and DEMO downloads a sample model. In Sun Study, <strong>FIND</strong> sends the place name to <a href="https://www.geonames.org/">GeoNames</a> and may look up the selected coordinates' time zone. You can enter coordinates and UTC offset manually. External converters have their own privacy terms.</p>
 
     <h2>Support</h2>
     <p>Questions, suggestions and feedback are always welcome.</p>
