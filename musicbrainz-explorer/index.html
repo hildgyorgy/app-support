@@ -25,15 +25,23 @@
     <h3>System requirements</h3>
     <p>Use a modern browser with JavaScript enabled. For playback, use MusicBrainz-tagged audio files in a local folder or a reachable Navidrome server with OpenSubsonic support.</p>
 
-    <h3>Web app</h3>
     <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/">Open MusicBrainz Explorer</a></p>
 
-    <h2>Setup and playback</h2>
-    <p>Open Setup with the start-page logo or the gear in the header.</p>
+    <h2 id="browsing">Find releases and credits</h2>
+    <p>Search by artist or title. Enter <code>miles davis, kind of blue</code> to match both, or paste a MusicBrainz release link or MBID to open that edition.</p>
+    <ul>
+      <li>Select a track to open its performers, works and recording credits. On a compilation, the track’s artist appears beside the title when its credit differs from the release credit. Classical works can show composer and movement headings.</li>
+      <li>Use <strong>Versions</strong> to compare editions of the same release group. In an artist’s discography, a play icon means at least one edition is playable from the selected source.</li>
+    </ul>
+    <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/support.html#searching">Search examples and shortcuts</a></p>
+
+    <h2>Settings and playback</h2>
+    <p>Use the gear in the header to open <strong>Settings</strong>. The <strong>i</strong> button opens in-app help.</p>
     <ul>
       <li>Under <strong>Source</strong>, choose <strong>Local</strong> or <strong>Navidrome</strong>. Select the active option again to open its settings.</li>
-      <li>Use <strong>MusicBrainz compatibility</strong> to review tagging in the selected library. Play icons mark playable tracks and editions in <strong>Versions</strong>. In an artist’s discography, a play icon means at least one edition is playable.</li>
+      <li>Use <strong>MusicBrainz compatibility</strong> to review tagging in the selected library. Play icons mark playable tracks and editions. Start a track from its play button. The mini-player stays available while you browse.</li>
       <li>Under <strong>Layout</strong>, choose the default single-column <strong>Focus</strong> view or the two-column <strong>Desktop</strong> view, with editions on the left and tracks on the right.</li>
+      <li>Under <strong>Theme</strong>, choose <strong>Slate</strong> or <strong>Olive</strong>. Use the sun or moon button in the header to switch between light and dark mode.</li>
     </ul>
     <h2 id="local-music-folders">Connect local music folders</h2>
     <p>You can connect several music folders at once, including folders on different drives. Explorer searches and plays from the connected folders as one library. Each folder needs its own <code>library.json</code> in its root.</p>
@@ -43,40 +51,45 @@
       <li>To add or reconnect a folder with an existing index, choose <strong>Connect Music Folders</strong>, then select that folder. Repeat for each folder you want to add.</li>
     </ol>
     <p>Connected folders are listed under <strong>Connect Music Folders</strong>. You can remove a folder from Explorer without deleting any files. Supported browsers can remember connected folders and may ask you to grant access again.</p>
-    <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/support.html">Full Explorer setup guide</a></p>
+    <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/support.html#local-playback">Local library guide and Python indexer</a></p>
 
-    <h2>Navidrome</h2>
-    <p>In the Navidrome settings, fill in <strong>Navidrome URL</strong>, <strong>Username</strong> and <strong>Password</strong>, then choose <strong>Save &amp; Connect</strong>.</p>
+    <h2 id="navidrome">Navidrome</h2>
+    <p>Open <strong>Settings → Source → Navidrome</strong>. Enter your <strong>Navidrome URL</strong>, <strong>Username</strong> and <strong>Password</strong>, then choose <strong>Save &amp; Connect</strong>.</p>
     <ul>
-      <li><strong>Navidrome URL</strong> is the HTTPS address for catalogue access and browser playback in the hosted Explorer. A Tailscale Serve URL works here.</li>
-      <li><strong>Local URL for UPnP</strong> is optional. With it, the renderer streams directly from Navidrome. Leave it blank to let the Bridge relay the stream.</li>
-      <li>The status below the buttons shows the connection in use. Leave the password blank to reuse a saved login.</li>
+      <li>For the hosted Explorer, enter a reachable HTTPS address such as a Tailscale Serve URL. The <strong>Active</strong> badge shows which address Explorer is using.</li>
+      <li><strong>Local URL for UPnP</strong> is required for UPnP playback. Use an address the renderer can reach on your local network. For System audio, you can leave this field blank.</li>
+      <li>Leave the password blank to reuse the saved login. To remove it from this browser, choose <strong>Forget saved login</strong>.</li>
     </ul>
     <p>Explorer reads the Navidrome catalogue directly without a local index. Albums need MusicBrainz release IDs. Tracks also need recording IDs and accurate disc and track numbers. Open the <strong>MusicBrainz compatibility report</strong> below the connection status to see which albums still need tags.</p>
+    <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/support.html#navidrome-saved-login">Saved logins and playback URLs</a> · <a href="https://hildgyorgy.github.io/mb-explorer/support.html#iphone-private-relay">Navidrome connection help for Safari on iPhone and iPad</a></p>
 
-    <h2>Audio playback</h2>
+    <h2 id="audio">Audio playback</h2>
     <p><strong>System audio</strong> plays through your device’s current sound output, including speakers, headphones or a USB DAC. Explorer requests the original Navidrome stream. The browser and system mixer can still affect the output.</p>
+    <h3 id="now-playing">Now Playing</h3>
+    <p>During System audio playback, select the round meter button above the seek bar, when available, to open Now Playing. It shows the current release artwork, track credits, stereo meters and frequency spectrum. Select the button again or press <kbd>Esc</kbd> to return to browsing.</p>
+    <p>Under <strong>Settings → VU + Spectrum</strong>, choose <strong>Modern</strong> for an open display or <strong>Classic</strong> for recessed meter and artwork windows.</p>
 
     <h2 id="upnp-bridge">UPnP Bridge</h2>
     <p>Use the Bridge on an Apple Silicon Mac to play Navidrome music through a UPnP renderer on the same local network.</p>
     <ol>
       <li><strong>Install.</strong> Open the <a href="https://github.com/hildgyorgy/mb-explorer/releases/latest">latest Bridge DMG</a>, drag the app to Applications, then launch it. Allow local network access if macOS asks.</li>
-      <li><strong>Set up.</strong> Open the bundled Explorer from the Bridge menu and use <code>http://127.0.0.1:9181</code> as the Bridge URL. For the hosted Explorer, use the Mac’s Tailscale Serve HTTPS address instead.</li>
-      <li><strong>Play.</strong> Connect Navidrome, select your device under <strong>Output → UPnP renderer</strong>, and start a playable track. Keep the Bridge running.</li>
+      <li><strong>Set up Navidrome.</strong> Connect Navidrome in Explorer and fill in <strong>Local URL for UPnP</strong>. In the Bridge menu, choose <strong>Configure Navidrome URLs…</strong> and add the Navidrome addresses from Explorer Settings.</li>
+      <li><strong>Pair the Bridge.</strong> In the Bridge menu, choose <strong>Copy Bridge Pairing Code</strong>. Open <strong>Settings → Output → UPnP renderer</strong> in Explorer. Enter <code>http://127.0.0.1:9181</code> for the bundled Explorer or the Mac’s Tailscale Serve HTTPS address for the hosted Explorer. Paste the code into <strong>Bridge pairing code</strong> and select <strong>Discover UPnP renderers</strong>.</li>
+      <li><strong>Play.</strong> Select your renderer and start a playable track. Keep the Bridge running for playback control. The renderer streams the audio directly from Navidrome.</li>
     </ol>
     <p class="support-link"><a href="https://hildgyorgy.github.io/mb-explorer/support.html#upnp-bridge">Bridge setup guide, Tailscale command and troubleshooting</a></p>
 
     <h2>Support</h2>
-    <p>Questions, suggestions and feedback are always welcome.</p>
+    <p>For help with missing play icons or connection problems, see the <a href="https://hildgyorgy.github.io/mb-explorer/support.html#troubleshooting">Explorer troubleshooting guide</a>. When reporting a problem, include your browser, operating system and the step where it occurred.</p>
     <p class="support-link"><a href="mailto:hild.gyorgy@freemail.hu?subject=MusicBrainz%20Explorer%20Support">Send a support message</a></p>
 
     <h2 id="privacy">Privacy Policy</h2>
     <ul>
       <li>MusicBrainz Explorer has no application backend or user accounts.</li>
       <li>Local files and indexes stay on your device. Supported browsers can remember connected folders and may ask for access again.</li>
-      <li>Explorer connects to the Navidrome server you configure. With UPnP, the renderer streams from Navidrome directly or through your Bridge.</li>
-      <li>The browser stores your Navidrome settings and a reusable salted login token. Your original password is not stored.</li>
-      <li>Music metadata and cover art are requested from MusicBrainz and the Cover Art Archive.</li>
+      <li>Explorer connects to the Navidrome server you configure. For UPnP playback, the Bridge controls the renderer and the renderer streams directly from Navidrome.</li>
+      <li>The browser stores your Navidrome settings and a reusable login token and salt. Your original password is not stored. Playback URLs carry the token and salt, so keep them private.</li>
+      <li>Music metadata and cover art are requested from MusicBrainz and the Cover Art Archive. Artist summaries may use Wikidata and Wikipedia.</li>
     </ul>
 
     <h2>Attribution</h2>
