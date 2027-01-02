@@ -18,3 +18,10 @@ A repository **Settings → Pages** oldalán válaszd a **Deploy from a branch**
 - Appikonok: `assets/images/`
 
 A kapcsolat hivatkozások a support e-mail-címre vezetnek.
+
+## MusiCards Sync letöltés frissítése
+
+A `musicards-sync/` mappában tartsd az aktuális, Apple által notarizált és a
+notarizációs jeggyel ellátott DMG-t. A fájlnév és az oldal letöltési linkje
+ugyanazt a verziót jelölje. Közzététel után töltsd le a fájlt a nyilvános
+oldalról, és ellenőrizd, hogy a SHA-256 összege egyezik a kiadott DMG-ével.
